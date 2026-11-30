@@ -6,8 +6,8 @@ on:
       - main
     
     paths-ignore:
-      - '.github/workflows/ssh-ci.yml'
-      - '.github/workflows/matrix-build.yml'
+      - '.github\workflows\ssh-ci.yml'
+      - '.github\workflows\matrix-build.yml'
 
   workflow_dispatch:
 
@@ -41,4 +41,20 @@ jobs:
         run: docker push dockerlab.azurecr.io/github-actions-docker-lab:${{github.sha}}
 
       
+  CD:
+    needs: CI
+    if: 'github.refs == main'
+    runs-on: self-hosted
 
+    steps:
+      - name: Check the docker images
+        run: docker images
+
+      - name: Pull the images from ACR
+        run: docker pull dockerlab.azurecr.io/github-actions-docker-lab:${{github.sha}}
+
+      - name: Run the container
+        run: docker run -dt --name myapp-container dockerlab.azurecr.io/github-actions-docker-lab:${{github.sha}}
+
+      - name: Check the running containers
+        run: docker ps -a
