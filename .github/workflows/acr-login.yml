@@ -1,0 +1,44 @@
+name: Azure Container registry login
+
+on:
+  push:
+    branches: 
+      - main
+    
+    paths-ignore:
+      - '.github/workflows/ssh-ci.yml'
+      - '.github/workflows/matrix-build.yml'
+
+  workflow_dispatch:
+
+
+jobs:
+  CI:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout the code
+        uses: actions/checkout@v5
+
+      - name: Login to ACR
+        uses: docker/login@v3
+        with: 
+          registry: dockerlab.azurecr.io
+          username: ${{secrets.ACR_USERNAME}}
+          password: ${{secrets.ACR_PASSWORD}}
+
+      - name: Build an image
+        run: | 
+          docker build -t myapp:${{github.sha}} .
+
+      - name: Tag the image
+        run : docker tag myapp:${{github.sha}} dockerlab.azurecr.io/myapp:${{github.sha}}
+
+      - name: Check docker images
+        run: docker images
+
+      - name: Push the image to the ACR
+        run: docker push myapp:${{github.sha}} dockerlab.azurecr.io/myapp:${{github.sha}}
+
+      
+
