@@ -5,9 +5,9 @@ on:
     branches: 
       - main
     
-    paths-ignore:
-      - '.github\workflows\ssh-ci.yml'
-      - '.github\workflows\matrix-build.yml'
+    # paths-ignore:
+      # - '.github\workflows\ssh-ci.yml'
+      # - '.github\workflows\matrix-build.yml'
 
   workflow_dispatch:
 
