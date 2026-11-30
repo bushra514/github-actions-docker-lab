@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Login to ACR
-        uses: docker/login@v3
+        uses: azure/login@v3
         with: 
           registry: dockerlab.azurecr.io
           username: ${{secrets.ACR_USERNAME}}
